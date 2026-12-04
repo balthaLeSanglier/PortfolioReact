@@ -1,4 +1,136 @@
-a {
-    text-decoration: none;
-    color: inherit;
+.siteFooter {
+  background: #ffffff;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #174f38 0%, #174f38 68%, #e13d36 68%, #e13d36 86%, #e1c542 86%, #e1c542 100%) 1;
+}
+
+.footerInner {
+  width: min(100% - 3rem, 1240px);
+  min-height: 112px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 1.1rem 0;
+}
+
+.footerSignature {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.7rem;
+  color: #174f38;
+  text-decoration: none;
+}
+
+.footerSignal {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: #174f38;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footerSignal circle {
+  fill: #e13d36;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.footerSignature span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.footerSignature strong {
+  color: #23372c;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+}
+
+.footerSignature small {
+  color: #728176;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footerMade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: #66736b;
+  font-size: 0.85rem;
+}
+
+.footerMade svg {
+  color: #174f38;
+  font-size: 1.1rem;
+}
+
+.footerLinks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.4rem;
+}
+
+.footerGithub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #174f38;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footerGithub span {
+  color: #e13d36;
+  transition: transform 160ms ease;
+}
+
+.footerGithub:hover span {
+  transform: translate(2px, -2px);
+}
+
+.footerBadge {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 800px) {
+  .footerInner {
+    width: calc(100% - 2rem);
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+
+  .footerMade {
+    justify-self: end;
+  }
+
+  .footerLinks {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    border-top: 1px solid rgba(23, 79, 56, 0.12);
+    padding-top: 0.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .footerInner {
+    width: calc(100% - 1.5rem);
+  }
+
+  .footerLinks {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
 }

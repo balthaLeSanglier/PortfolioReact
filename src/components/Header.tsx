@@ -1,126 +1,52 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { useMediaQuery } from '@mui/material';
 import { push as Menu } from 'react-burger-menu';
 import '../styles/Header.css';
 
-import { Typography, useMediaQuery } from '@mui/material';
+const navigation = [
+  { href: '#Portrait', label: 'À propos' },
+  { href: '#Techs', label: 'Technologies' },
+  { href: '#Projects', label: 'Projets' },
+  { href: '#ComptencyTable', label: 'Compétences' },
+];
 
 const Header: React.FC = () => {
-  const matches = useMediaQuery('(min-width:600px)');
-  const [small, setSmall] = useState<boolean>(false)
-  const [menuClick, setMenuClick] = useState<boolean>(false)
-  var lastScrollTop = 0;
-  useEffect(() => {
-    window.addEventListener("scroll", () => {
-      var st = window.scrollY || document.documentElement.scrollTop; // Credits: "https://github.com/qeremy/so/blob/master/so.dom.js#L426"
-      console.log("st : "+(st > lastScrollTop))
-      if (!(st > lastScrollTop)) {
-        var isHidden = window.scrollY > 200
-        if(menuClick) {
-          setSmall(false)
-        }
-        if(!menuClick) {
-          setSmall(isHidden)
-  
-        }  
-      } else {
-     setSmall(false)
-      } // else was horizontal scroll
-      lastScrollTop = st // For Mobile or negative scrolling
-      
-    }
-    );
-  }, [])
+  const desktop = useMediaQuery('(min-width:1000px)');
 
-  const handleMenuClick = () => {
-    setMenuClick(true)
-    setSmall(false)
-
-    setTimeout(() => {
-      setSmall(false)
-
-      setMenuClick(false)
-    }, 1000);
-  }
-  if (!matches) {
-    return (
-      <Menu pageWrapId={"page-wrap"} outerContainerId={"outer-container"} right>
-        <a href="#Portrait" onClick={() => setMenuClick(true)}>A propos</a>
-        <a href="#Techs">Technologies</a>
-        <a href="#Projects">Projets</a>
-        <a href="#ComptencyTable">Tableau de compétence</a>
-        <a href="#Contact">Contact</a>
-      </Menu>
-    )
-  }
   return (
-    <section>
-      <header className='pinedHeader'>
-        <div className="logo">
-          <Typography variant='header' color={"text.primary"}>Balthazar Muhlstein</Typography>
+    <>
+      <header className="siteHeader">
+        <div className="siteHeaderInner">
+          <a className="brand" href="#Portrait" aria-label="Balthazar Muhlstein, accueil">
+            <svg className="brandSignal" viewBox="0 0 48 48" role="img" aria-label="Signal">
+              <path d="M5 25h8l5-12 8 23 6-16 4 5h7" />
+              <circle cx="42" cy="25" r="3" />
+            </svg>
+            <span className="brandText">
+              <span className="brandName">Balthazar <strong>Muhlstein</strong></span>
+              <span className="brandCaption">Développement <i /> Télécommunications</span>
+            </span>
+          </a>
+
+          {desktop && (
+            <nav className="mainNavigation" aria-label="Navigation principale">
+              {navigation.map(({ href, label }) => (
+                <a key={href} href={href}>{label}</a>
+              ))}
+              <a className="contactLink" href="#Contact">Contact <span aria-hidden="true">↗</span></a>
+            </nav>
+          )}
         </div>
-        <nav>
-          <ul>
-            <li>
-              <a href="#Portrait">
-                <Typography variant="header">A propos</Typography>
-              </a>
-            </li>
-            <li>
-              <a href="#Techs">
-                <Typography variant="header">Technologies</Typography>
-              </a>
-            </li>
-            <li>
-              <a href="#Projects">
-                <Typography variant="header">Projets</Typography>
-              </a>
-            </li>
-            <li>
-              <a href="#ComptencyTable">
-                <Typography variant="header">Tableau de compétence</Typography>
-              </a>
-            </li>
-            <li>
-              <a href="#Contact">
-                <Typography variant="header">Contact</Typography>
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <nav className={`floatingHeader ${small && !menuClick ? 'appears' : 'hiddenMenu'}`}>
-          <ul>
-            <li>
-              <a href="#Portrait"  onClick={() => handleMenuClick()}>
-                <Typography variant="header">A propos</Typography>
-              </a>
-            </li>
-            <li>
-              <a href="#Techs">
-                <Typography  onClick={() => handleMenuClick()} variant="header">Technologies</Typography>
-              </a>
-            </li>
-            <li>
-              <a href="#Projects">
-                <Typography  onClick={() => handleMenuClick()} variant="header">Projets</Typography>
-              </a>
-            </li>
-            <li>
-              <a href="#ComptencyTable">
-                <Typography  onClick={() => handleMenuClick()} variant="header">Tableau de compétence</Typography>
-              </a>
-            </li>
-            <li>
-              <a href="#Contact">
-                <Typography onClick={() => handleMenuClick()} variant="header">Contact</Typography>
-              </a>
-            </li>
-          </ul>
-        </nav>
       </header>
 
-    </section>
+      {!desktop && (
+        <Menu pageWrapId="page-wrap" outerContainerId="outer-container" right>
+          {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
+          <a href="#Contact">Me contacter</a>
+        </Menu>
+      )}
+    </>
   );
-
 };
 
 export default Header;

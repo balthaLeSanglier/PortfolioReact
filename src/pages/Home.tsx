@@ -18,11 +18,11 @@ const Home: React.FC = () => {
     <div id="outer-container">
       <Header />
       <div className='homeBody' id="page-wrap">
-        <Grid direction="row" container justifyContent={'center'} spacing={8} marginY={2}>
-          <Grid item xs={11} md={8}>
+        <Grid direction="row" container justifyContent={'center'} columnSpacing={8} rowSpacing={3} marginY={1}>
+          <Grid item xs={11} md={12}>
             <Portrait />
           </Grid>
-          <Grid item xs={11} md={8}>
+          <Grid item xs={11} md={12}>
             <CustomTimeline />
           </Grid>
           <Grid item xs={11} md={8}>

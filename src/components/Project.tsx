@@ -67,7 +67,7 @@ const Project: React.FC<ProjectType> = ({ image, title, techs, skills, descripti
                             </Tooltip>
 
                         </Stack>
-                        <Stack direction={"row"} justifyContent={"space-between"} flexWrap={"wrap"}>
+                        <Stack className="techTagList" direction={"row"} justifyContent={"flex-start"} flexWrap={"wrap"}>
                             {techs.map((tech, index) => (
                                 <TechUsed techName={tech}></TechUsed>
                             ))}

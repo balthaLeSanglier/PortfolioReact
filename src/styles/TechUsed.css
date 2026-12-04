@@ -1,15 +1,20 @@
+.techTagList {
+    column-gap: 0.5rem;
+    row-gap: 0.5rem;
+}
+
 .techUsed {
     border-radius: 0.3rem;
     padding: 0.3rem;
     padding-inline: 0.5rem;
 
-    background-color: #ededed;
-    border: 0.1rem solid #ededed;
+    background-color: #e7eee7;
+    border: 0.1rem solid #e7eee7;
 transition: 0.5s;
 }
 
 .techUsed:hover {
     border-radius: 0rem;
-    background-color: #ffffff;
-    border: 0.1rem solid #ededed;
+    background-color: #f4edce;
+    border: 0.1rem solid #e1c542;
 }

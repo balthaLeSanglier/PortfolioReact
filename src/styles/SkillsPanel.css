@@ -1,8 +1,23 @@
 .SkillsPanel {
-    background-color: #ededed;
-    padding: 1%;
+    background-color: #ffffff;
+    border: 1px solid rgba(36, 91, 67, 0.14);
+    border-top: 4px solid #174f38;
+    padding: 4%;
     border-radius: 1rem;
     max-width: 100%;
+    box-shadow: 0 8px 24px rgba(38, 53, 45, 0.06);
+}
+
+#Techs .MuiGrid-item:nth-of-type(4n + 2) .SkillsPanel {
+    border-top-color: #e13d36;
+}
+
+#Techs .MuiGrid-item:nth-of-type(4n + 3) .SkillsPanel {
+    border-top-color: #e1c542;
+}
+
+#Techs .MuiGrid-item:nth-of-type(4n) .SkillsPanel {
+    border-top-color: #78a98b;
 }
 
 .flex-container::after {

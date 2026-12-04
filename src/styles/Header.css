@@ -1,140 +1,228 @@
-/* src/styles/Header.css */
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  background: #ffffff;
+  border-top: 3px solid #e13d36;
+  border-bottom: 1px solid rgba(36, 91, 67, 0.12);
+}
 
-.pinedHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 3rem;
-    background-color: white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    z-index: 4;
-    padding: 2%;
-  }
-  
-  .pinedHeader  nav ul {
-    list-style: none;
-    display: flex;
-    margin: 0;
-    padding: 0;
-  }
-  
-  .pinedHeader  nav li {
-    margin: 0 15px;
-  }
-  
-  .pinedHeader  nav a {
-    text-decoration: none;
-    color: #333;
-    font-weight: bold;
-    font-size: 16px;
-    transition: color 0.3s ease;
-  }
-  
-  .pinedHeader  nav a:hover {
-    color: #2c7040;
-  }
-  
-  .floatingHeader {
-    position: fixed;
-    top: 1%;
-    backdrop-filter: blur(10px);
-    padding: 1%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 15px;
-    z-index: 3;
-  }
+.siteHeaderInner {
+  width: min(100% - 3rem, 1240px);
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
 
-  .appears {
-    transform: translate(-50%, 0%);
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: #174f38;
+  text-decoration: none;
+  white-space: nowrap;
+}
 
-    transition: 0.5s;
-    opacity: 1;
-  }
+.brandSignal {
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+  fill: none;
+  stroke: #174f38;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-  .hiddenMenu {
-    opacity: 0;
-    transform: translate(-50%, -300%);
-    z-index: 0;
-    transition: 0.5s;
-  }
+.brandSignal circle {
+  fill: #e13d36;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
 
-  .floatingHeader ul li {
-    display: flex;
-align-items: center;
-  }
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
 
-  /* Position and sizing of burger button */
+.brandName {
+  color: #20372b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.brandName strong {
+  color: #174f38;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.brandCaption {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #77827a;
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+
+.brandCaption i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e13d36;
+}
+
+.mainNavigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 2.2vw, 2rem);
+}
+
+.mainNavigation a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0;
+  color: #4a5d52;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.mainNavigation a::after {
+  content: '';
+  position: absolute;
+  right: 100%;
+  bottom: 0.22rem;
+  left: 0;
+  height: 2px;
+  background: #e13d36;
+  transition: right 180ms ease;
+}
+
+.mainNavigation a:hover {
+  color: #174f38;
+}
+
+.mainNavigation a:hover::after {
+  right: 0;
+}
+
+.mainNavigation .contactLink {
+  margin-left: 0.35rem;
+  color: #174f38;
+  font-weight: 750;
+}
+
+.mainNavigation .contactLink span {
+  color: #e1c542;
+  font-size: 1.05rem;
+  transition: transform 180ms ease;
+}
+
+.mainNavigation .contactLink:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* Mobile drawer */
 .bm-burger-button {
   position: fixed;
-  width: 36px;
-  height: 30px;
-  right: 36px;
-  top: 36px;
-  backdrop-filter: blur(5px);
+  width: 27px;
+  height: 23px;
+  right: 22px;
+  top: 29px;
+  z-index: 12;
 }
 
-/* Color/shape of burger icon bars */
 .bm-burger-bars {
-  background: #373a47;
+  background: #174f38;
+  border-radius: 2px;
 }
 
-/* Color/shape of burger icon bars on hover*/
 .bm-burger-bars-hover {
-  background: #a90000;
+  background: #e13d36;
 }
 
-/* Position and sizing of clickable cross button */
 .bm-cross-button {
-  height: 24px;
-  width: 24px;
+  height: 28px;
+  width: 28px;
 }
 
-/* Color/shape of close button cross */
 .bm-cross {
-  background: #f4f6f8;
+  background: #ffffff;
 }
 
-/*
-Sidebar wrapper styles
-Note: Beware of modifying this element as it can break the animations - you should not need to touch it in most cases
-*/
 .bm-menu-wrap {
   position: fixed;
+  top: 0;
   height: 100%;
+  z-index: 20;
 }
 
-/* General sidebar styles */
 .bm-menu {
-  background: #333333;
-  padding: 2.5em 1.5em 0;
-  font-size: 1.15em;
+  background: #174f38;
+  padding: 5rem 1.5rem 2rem;
+  font-size: 1.05rem;
 }
 
-/* Morph shape necessary with bubble or elastic */
-.bm-morph-shape {
-  fill: #373a47;
+.bm-item-list {
+  display: flex;
+  flex-direction: column;
 }
 
-/* Wrapper for item list */
-.bm-item-list a{
+.bm-item-list a {
+  display: block;
+  padding: 0.9rem 0.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f7faf9;
+  font-weight: 600;
   text-decoration: none;
-  color: #f4f6f8;
-  font-weight: bold;
-  font-size: 16px;
-  transition: color 0.3s ease;
+  transition: color 180ms ease, padding-left 180ms ease;
 }
 
 .bm-item-list a:hover {
-  color: #2c7040;
+  padding-left: 0.55rem;
+  color: #ff958c;
 }
 
-/* Individual item */
-.bm-item {
-  display: inline-block;
-}
-
-/* Styling of overlay */
 .bm-overlay {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(24, 43, 34, 0.38);
+}
+
+@media (max-width: 999px) {
+  .siteHeaderInner {
+    width: calc(100% - 2rem);
+    min-height: 76px;
+  }
+}
+
+@media (max-width: 420px) {
+  .siteHeaderInner {
+    width: calc(100% - 1.5rem);
+  }
+
+  .brandName {
+    font-size: 1.2rem;
+  }
+
+  .brandSignal {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brandCaption {
+    font-size: 0.56rem;
+  }
 }

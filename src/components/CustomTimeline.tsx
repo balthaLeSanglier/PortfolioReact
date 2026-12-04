@@ -1,122 +1,85 @@
 import React from "react";
-
+import { Typography } from "@mui/material";
 import LocalGroceryStoreIcon from '@mui/icons-material/LocalGroceryStore';
 import SchoolIcon from '@mui/icons-material/School';
-import Timeline from '@mui/lab/Timeline';
-import TimelineConnector from '@mui/lab/TimelineConnector';
-import TimelineContent from '@mui/lab/TimelineContent';
-import TimelineDot from '@mui/lab/TimelineDot';
-import TimelineItem from '@mui/lab/TimelineItem';
-import TimelineOppositeContent from '@mui/lab/TimelineOppositeContent';
-import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import { Typography } from "@mui/material";
 import ScrollReveal from "./ScrollReaveal";
+import "../styles/CustomTimeline.css";
 
-const CustomTimeline: React.FC = () => {
-    return (
-        <section>
-            <ScrollReveal>
-                <span>
-                    <Typography fontWeight={"800"} textAlign={"center"} marginBottom={5} variant="h2">EXPÉRIENCES</Typography>
-                </span>
-                <Timeline>
-                    <TimelineItem>
-                        <TimelineOppositeContent
-                            sx={{ m: 'auto 0' }}
-                            align="right"
-                            variant="body3"
-                            color="text.secondary"
-                        >
-                            2024 -
-                        </TimelineOppositeContent>
-                        <TimelineSeparator>
-                            <TimelineConnector />
-                            <TimelineDot color="insaRouge">
-                                <SchoolIcon />
-                            </TimelineDot>
-                            <TimelineConnector />
-                        </TimelineSeparator>
-                        <TimelineContent sx={{ py: '12px', px: 2 }}>
-                            <Typography variant="h6" component="span">
-                                INSA Lyon
-                            </Typography>
-                            <Typography color="text.secondary" variant="body1">Etudes d'ingénieur au sein du département Télécom</Typography>
-                        </TimelineContent>
-                    </TimelineItem>
-                    <TimelineItem>
-                        <TimelineOppositeContent
-                            sx={{ m: 'auto 0' }}
-                            align="right"
-                            variant="body3"
-                            color="text.secondary"
-                        >
-                            2023 - 2024
-                        </TimelineOppositeContent>
-                        <TimelineSeparator>
-                            <TimelineConnector />
-                            <TimelineDot color="primary">
-                                <LocalGroceryStoreIcon />
-                            </TimelineDot>
-                            <TimelineConnector />
-                        </TimelineSeparator>
-                        <TimelineContent sx={{ py: '12px', px: 2 }}>
-                            <Typography variant="h6" component="span">
-                                Groupe Casino 
-                            </Typography>
-                            <Typography color="text.secondary" variant="body1">Alternance au sein de la D.S.I. du Groupe Casino</Typography>
-                            <Typography color="text.secondary" variant="body1">Poste de développeur Java</Typography>
-                        </TimelineContent>
-                    </TimelineItem>
-                    <TimelineItem>
-                        <TimelineOppositeContent
-                            sx={{ m: 'auto 0' }}
-                            align="right"
-                            variant="body3"
-                            color="text.secondary"
-                        >
-                            2023
-                        </TimelineOppositeContent>
-                        <TimelineSeparator>
-                            <TimelineConnector />
-                            <TimelineDot color="primary">
-                                <LocalGroceryStoreIcon />
-                            </TimelineDot>
-                            <TimelineConnector />
-                        </TimelineSeparator>
-                        <TimelineContent sx={{ py: '12px', px: 2 }}>
-                            <Typography variant="h6" component="span">
-                                Groupe Casino
-                            </Typography>
-                            <Typography color="text.secondary" variant="body1">Stage au sein de la D.S.I. du Groupe Casino</Typography>
-                        </TimelineContent>
-                    </TimelineItem>
-                    <TimelineItem>
-                        <TimelineOppositeContent
-                            sx={{ m: 'auto 0' }}
-                            align="right"
-                            variant="body3"
-                            color="text.secondary"
-                        >
-                            2021-2024
-                        </TimelineOppositeContent>
-                        <TimelineSeparator>
-                            <TimelineConnector />
-                            <TimelineDot color="iutOrange">
-                                <SchoolIcon />
-                            </TimelineDot>
-                            <TimelineConnector />
-                        </TimelineSeparator>
-                        <TimelineContent sx={{ py: '12px', px: 2 }}>
-                            <Typography variant="h6" component="span">
-                                I.U.T. Lyon 1
-                            </Typography>
-                            <Typography color="text.secondary" variant="body1">B.U.T. Informatique, parcours Réalisation d'Application</Typography>
-                        </TimelineContent>
-                    </TimelineItem>
-                </Timeline>
-            </ScrollReveal>
-        </section>
-    )
-}
+type Entry = {
+    date: string;
+    title: string;
+    detail: string;
+    icon: React.ReactNode;
+};
+
+const formations = [
+    {
+        date: "2024 - aujourd'hui",
+        title: "INSA Lyon",
+        detail: "Études d'ingénieur au département Télécommunications",
+        icon: <SchoolIcon />,
+    },
+    {
+        date: "S1 2025 - 2026",
+        title: "Politehnica Bucarest",
+        detail: "Semestre d'échange universitaire",
+        icon: <SchoolIcon />,
+    },
+    {
+        date: "2021 - 2024",
+        title: "IUT Lyon 1",
+        detail: "B.U.T. Informatique, parcours Réalisation d'application",
+        icon: <SchoolIcon />,
+    },
+];
+
+const experiences = [
+    {
+        date: "Avril - août 2026",
+        title: "Groupe Casino · D.S.I.",
+        detail: "Stage d'avril à juillet, suivi d'un CDD en août. Réalisation de plusieurs projets au sein de la D.S.I.",
+        icon: <LocalGroceryStoreIcon />,
+    },
+    {
+        date: "2023 - 2024",
+        title: "Groupe Casino · D.S.I.",
+        detail: "Alternance comme développeur Java",
+        icon: <LocalGroceryStoreIcon />,
+    },
+    {
+        date: "2023",
+        title: "Groupe Casino · D.S.I.",
+        detail: "Stage au sein de la direction des systèmes d'information",
+        icon: <LocalGroceryStoreIcon />,
+    },
+];
+
+const JourneyColumn: React.FC<{ title: string; entries: Entry[]; kind: "study" | "work" }> = ({ title, entries, kind }) => (
+    <div className={`journeyColumn journeyColumn-${kind}`}>
+        <Typography variant="h4" className="journeyHeading">{title}</Typography>
+        <div className="journeyTrack">
+            {entries.map((entry) => (
+                <article className="journeyEntry" key={`${entry.date}-${entry.title}`}>
+                    <span className="journeyNode" aria-hidden="true">{entry.icon}</span>
+                    <Typography className="journeyDate" variant="caption">{entry.date}</Typography>
+                    <Typography className="journeyTitle" variant="h6">{entry.title}</Typography>
+                    <Typography className="journeyDetail" color="text.secondary">{entry.detail}</Typography>
+                </article>
+            ))}
+        </div>
+    </div>
+);
+
+const CustomTimeline: React.FC = () => (
+    <section className="journeySection">
+        <ScrollReveal>
+            <Typography variant="h2">MON PARCOURS</Typography>
+            <div className="journeyGrid">
+                <JourneyColumn title="Formation" entries={formations} kind="study" />
+                <JourneyColumn title="Expériences" entries={experiences} kind="work" />
+            </div>
+        </ScrollReveal>
+    </section>
+);
 
 export default CustomTimeline;

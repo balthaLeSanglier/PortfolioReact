@@ -15,6 +15,9 @@ import powerBiImage from "../assets/powerBiImage.jpeg"
 import s3Image from "../assets/s3Image.png"
 import weatherClearImage from "../assets/weatherClearImage.png"
 import symfonyImage from "../assets/symfonyImage.png"
+import mutualAidImage from "../assets/mutual-AIdImage.png"
+import turtleBotImage from "../assets/TurtleBotImage.jpg"
+import ocrImage from "../assets/OCRImage.png"
 import { ReactNode } from "react";
 import { FaBook, FaCalendar, FaCookieBite, FaDatabase, FaDollarSign, FaEuroSign, FaGift, FaHtml5, FaInfo, FaKey, FaList, FaMap, FaMapPin, FaServer, FaToolbox } from "react-icons/fa";
 import { FaBandage, FaC } from "react-icons/fa6";
@@ -686,5 +689,49 @@ listProjet.push(saeTimeOff);
 // listProjet.push(saeTimeOff)
 
 
+
+const mutualAid: ProjectType = {
+    title: "Mutual-AId",
+    techs: ["React", "FastAPI", "OpenAI", "LLM", "MCP servers", "shadcn/ui", "Vibe coding"],
+    skills: ["Conception d'une application de chat", "Orchestration d'agents spécialisés", "Intégration de services externes avec autorisation utilisateur"],
+    description: "Application de chat qui transforme une demande complexe en tâches confiées à des agents spécialisés. Elle associe un frontend React, une API FastAPI, un planificateur OpenAI, le suivi des exécutions et des connecteurs externes soumis aux autorisations de l'utilisateur.",
+    icon: <FaToolbox />,
+    image: mutualAidImage,
+    competencesProjet: []
+};
+listProjet.push(mutualAid);
+
+const turtlebotRobotics: ProjectType = {
+    title: "Robotique - Turtlebots",
+    techs: ["TurtleBot", "LIDAR", "Kinect", "Algorithmique multi-robots"],
+    skills: ["Algorithmique", "Coordination multi-robots", "Navigation en environnement partagé"],
+    description: "Projet de coopération entre quatre Turtlebots pour cartographier un environnement partagé et rechercher un point de rendez-vous signalé par un QR code. Je me suis concentré sur la conception d'algorithmes permettant de ramener les robots vers un point précis dans un environnement connu, dans le cadre d'une problématique de systèmes multi-robots.",
+    icon: <FaMap />,
+    image: turtleBotImage,
+    competencesProjet: []
+};
+listProjet.push(turtlebotRobotics);
+
+const trouveTonStick: ProjectType = {
+    title: "TrouveTonStick",
+    techs: ["Android", "Kotlin", "Firebase", "MVVM", "Cartographie participative"],
+    skills: ["Développement mobile", "Cartographie participative", "Interaction utilisateur"],
+    description: "Application Android de cartographie participative de stickers. Les utilisateurs peuvent ajouter un sticker sur la carte, confirmer qu'il est toujours présent ou signaler sa disparition. Le projet utilise Kotlin, Firebase et une architecture MVVM.",
+    icon: <FaMapPin />,
+    image: graphMapImage,
+    competencesProjet: []
+};
+listProjet.push(trouveTonStick);
+
+const ocrCroixRouge: ProjectType = {
+    title: "OCR Croix-Rouge",
+    techs: ["OCR", "Ollama", "Réseaux de neurones convolutionnels"],
+    skills: ["Reconnaissance de caractères manuscrits", "Comparaison de solutions", "Recherche bibliographique et état de l'art"],
+    description: "Projet de recherche autour de la numérisation de carnets manuscrits de la Croix-Rouge. Le travail porte sur la reconnaissance de caractères et l'extraction de noms et prénoms, avec comparaison de différentes solutions, exploration d'Ollama et étude de réseaux de neurones convolutionnels.",
+    icon: <FaBook />,
+    image: ocrImage,
+    competencesProjet: []
+};
+listProjet.push(ocrCroixRouge);
 
 export default listProjet;

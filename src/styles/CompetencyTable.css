@@ -2,7 +2,42 @@
     margin-inline: 1%;
 }
 
+.competencyIntro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.competencyIntro h2 {
+    margin-bottom: 0.5rem;
+}
+
+.competencyToggle {
+    margin-top: 0.5rem !important;
+    padding: 0.55rem 1rem !important;
+    border-radius: 999px !important;
+    border-color: #174f38 !important;
+    font-weight: 700 !important;
+}
+
+.competencyToggle:hover {
+    background-color: #e8f0e8 !important;
+}
+
+.competencyArrow {
+    color: #e13d36;
+    transition: transform 180ms ease;
+}
+
+.competencyArrow.isOpen {
+    transform: rotate(180deg);
+}
+
 .CompetencyTableRow:hover {
-    background-color: #ededed;
+    background-color: #f4edce;
     cursor: pointer;
 }
