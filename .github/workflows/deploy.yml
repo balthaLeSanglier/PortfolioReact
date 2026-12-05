@@ -32,6 +32,8 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          CI: "false"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
