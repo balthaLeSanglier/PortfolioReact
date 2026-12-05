@@ -37,8 +37,8 @@ const Project: React.FC<ProjectType> = ({ image, title, techs, skills, descripti
                         <ArrowDownward style={{ transform: displayDescription ? "rotate(-180deg)" : "rotate(0deg)", transition: "0.5s" }} />
                     </IconButton>
                 </div>
-            <Grid container width={"100%"} justifyContent={"center"} zIndex={1} bgcolor="white" borderRadius={4} overflow="hidden" position={"relative"} style={{ transition: "0.5s", borderBottomLeftRadius: roundCorner, borderBottomRightRadius: roundCorner, marginBottom: descriptionHeight }}>
-                <Grid item xs={12} sm={4}  sx={{ backgroundImage: `url(${image})`, backgroundSize:"cover", backgroundPosition:"center top"}}>
+            <Grid container width={"100%"} justifyContent={"center"} zIndex={1} bgcolor="white" borderRadius={4} overflow="hidden" position={"relative"} style={{ transition: "border-radius 350ms ease, transform 220ms ease, box-shadow 220ms ease", borderBottomLeftRadius: roundCorner, borderBottomRightRadius: roundCorner, marginBottom: descriptionHeight }}>
+                <Grid item className="projectImage" xs={12} sm={4}  sx={{ backgroundImage: `url(${image})`, backgroundSize:"cover", backgroundPosition:"center top"}}>
                     
                 </Grid>
                 <Grid item xs={12} sm={8} >

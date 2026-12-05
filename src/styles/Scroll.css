@@ -1,13 +1,19 @@
 .hidden {
   opacity: 0;
-  transition: opacity 0.5s ease, transform 0.5s ease; /* Transition de l'opacité et du déplacement */
+  transform: translateY(18px);
+  transition: opacity 520ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .visible {
   opacity: 1;
+  transform: translateY(0);
 }
 
-.not-visible {
-  opacity: 0;
-  transition: opacity 0.5s ease, transform 0.5s ease; /* Transition de l'opacité et du déplacement */
+@media (prefers-reduced-motion: reduce) {
+  .hidden,
+  .visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

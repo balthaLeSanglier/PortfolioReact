@@ -2,6 +2,9 @@ FROM node:20-alpine AS build
 
 WORKDIR /app
 
+# Source maps are not needed to serve the production bundle and use extra build memory.
+ENV GENERATE_SOURCEMAP=false
+
 COPY package.json package-lock.json ./
 RUN npm ci
 

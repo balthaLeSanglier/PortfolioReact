@@ -17,7 +17,7 @@ const Portrait: React.FC = () => (
                         <br />Découvrez mon parcours, mes compétences et les projets qui me motivent.
                     </p>
                     <div className="heroActions">
-                        <a className="heroCvLink" href="/cv-balthazar-muhlstein.pdf" download="CV-Balthazar-Muhlstein.pdf">
+                        <a className="heroCvLink" href={`${process.env.PUBLIC_URL}/cv-balthazar-muhlstein.pdf`} download="CV-Balthazar-Muhlstein.pdf">
                             Télécharger mon CV <DownloadIcon aria-hidden="true" />
                         </a>
                         <a className="heroPrimaryLink" href="#Projects">Voir mes projets <span aria-hidden="true">↘</span></a>

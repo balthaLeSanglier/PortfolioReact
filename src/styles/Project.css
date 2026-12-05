@@ -28,8 +28,40 @@ section {
     padding: 1%;
 }
 
-.Project {
-    transition: 0.5;
+.Project > .MuiGrid-root {
+    box-shadow: 0 8px 24px rgba(38, 53, 45, 0.06);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.projectImage {
+    background-position: center calc(0% + var(--local-parallax-y, 0px)) !important;
+    transform: scale(1);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+    .Project:hover > .MuiGrid-root,
+    .Project:focus-within > .MuiGrid-root {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 34px rgba(23, 79, 56, 0.14);
+    }
+
+    .Project:hover .projectImage,
+    .Project:focus-within .projectImage {
+        transform: scale(1.035);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Project > .MuiGrid-root,
+    .projectImage {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .projectImage {
+        background-position: center top !important;
+    }
 }
 
 .DescriptionHide {

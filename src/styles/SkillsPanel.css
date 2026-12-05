@@ -6,6 +6,23 @@
     border-radius: 1rem;
     max-width: 100%;
     box-shadow: 0 8px 24px rgba(38, 53, 45, 0.06);
+    transform: translateY(0);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+    .SkillsPanel:hover,
+    .SkillsPanel:focus-within {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 34px rgba(23, 79, 56, 0.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .SkillsPanel {
+        transition: none;
+        transform: none;
+    }
 }
 
 #Techs .MuiGrid-item:nth-of-type(4n + 2) .SkillsPanel {

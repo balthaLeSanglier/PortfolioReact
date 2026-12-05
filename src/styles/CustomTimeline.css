@@ -74,6 +74,8 @@
   border-radius: 50%;
   background: #174f38;
   color: #ffffff;
+  transform: translateY(var(--local-parallax-y, 0px));
+  will-change: transform;
 }
 
 .journeyNode svg {
@@ -101,6 +103,13 @@
 
 .journeyDetail {
   line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journeyNode {
+    transform: none;
+    will-change: auto;
+  }
 }
 
 @media (max-width: 900px) {
